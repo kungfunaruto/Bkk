@@ -1,0 +1,4 @@
+# คัดลอกเป็น .dev.vars สำหรับรันในเครื่อง (ใช้จริงตั้งด้วย wrangler secret put)
+ADMIN_PASSWORD=change-me
+TOKEN_SECRET=change-me-to-a-long-random-string
+PIN_PEPPER=change-me-and-never-change-again

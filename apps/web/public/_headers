@@ -1,0 +1,10 @@
+# ไฟล์ของเว็บ (Cloudflare Workers static assets)
+# ไฟล์ใน /assets มีรหัสในชื่อ เปลี่ยนทุกครั้งที่ build ให้เบราว์เซอร์เก็บไว้ได้นาน ไม่ต้องโหลดซ้ำ
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# PDF กติกา / โลโก้ เปลี่ยนไม่บ่อย (ระบุ .pdf เท่านั้น: /rules/crossword เป็นหน้าเว็บ ห้ามเก็บนาน ไม่งั้นหลัง deploy จะเห็นหน้าเก่า)
+/rules/*.pdf
+  Cache-Control: public, max-age=86400
+/logo.svg
+  Cache-Control: public, max-age=86400

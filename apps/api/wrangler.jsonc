@@ -1,0 +1,25 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "bkk-register-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // หน้าเว็บ (apps/web build แล้ว) เสิร์ฟจาก Worker ตัวเดียวกัน → โดเมนเดียว ไม่ต้องตั้ง CORS
+  "assets": {
+    "directory": "../web/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    // ก่อน deploy: `npx wrangler d1 create bkk-register` แล้วเอา database_id มาใส่แทน
+    { "binding": "DB", "database_name": "bkk-register", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+  ],
+  "r2_buckets": [
+    // ก่อน deploy: `npx wrangler r2 bucket create bkk-register-files`
+    { "binding": "FILES", "bucket_name": "bkk-register-files" }
+  ],
+  "vars": {
+    // โดเมนของหน้าเว็บที่เรียก API ได้ (คั่นด้วย ,) ตอนพัฒนาใช้ proxy ของ Vite จึงไม่ต้องตั้ง
+    "ALLOWED_ORIGINS": "http://localhost:5176"
+  }
+  // secrets (ตั้งด้วย `npx wrangler secret put <ชื่อ>`): ADMIN_PASSWORD, TOKEN_SECRET
+}
